@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz Game 🎮</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: #f0f4f8;
+    color: #333;
+  }
+  h1 {
+    text-align: center;
+  }
+  .quiz-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .question {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .options {
+    list-style: none;
+    padding: 0;
+  }
+  .options li {
+    margin-bottom: 0.75rem;
+  }
+  .options button {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 2px solid #1976d2;
+    background: white;
+    color: #1976d2;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .options button:hover {
+    background: #1976d2;
+    color: white;
+  }
+  .score {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .play-again {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .play-again:hover {
+    background: #135ba1;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h1>Quiz Game 🎮</h1>
+  <div id="quiz">
+    <!-- Question & options will be injected here -->
+  </div>
+  <div class="score" id="score" style="display:none;"></div>
+  <button id="playAgain" class="play-again" style="display:none;">Play Again 🏆</button>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "Which keyword is used to create a function in Python?",
+    options: ["func", "def", "function", "create"],
+    answer: "def"
+  },
+  {
+    question: "Which movie features the character 'Forrest Gump'?",
+    options: ["The Shawshank Redemption", "Forrest Gump", "Pulp Fiction", "The Godfather"],
+    answer: "Forrest Gump"
+  },
+  {
+    question: "In Python, what data type is returned by the expression: 5 / 2?",
+    options: ["int", "float", "str", "bool"],
+    answer: "float"
+  },
+  {
+    question: "Who directed the movie 'Inception'?",
+    options: ["Christopher Nolan", "Steven Spielberg", "Quentin Tarantino", "James Cameron"],
+    answer: "Christopher Nolan"
+  },
+  {
+    question: "Which of these is NOT a Python data structure?",
+    options: ["list", "tuple", "map", "dictionary"],
+    answer: "map"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const quizEl = document.getElementById("quiz");
+const scoreEl = document.getElementById("score");
+const playAgainBtn = document.getElementById("playAgain");
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  let optionsHTML = "";
+  q.options.forEach(option => {
+    optionsHTML += `<li><button onclick="selectAnswer('${option}')">${option}</button></li>`;
+  });
+
+  quizEl.innerHTML = `
+    <div class="question">${q.question}</div>
+    <ul class="options">${optionsHTML}</ul>
+  `;
+}
+
+function selectAnswer(selected) {
+  const correctAnswer = quizData[currentQuestion].answer;
+  if (selected === correctAnswer) {
+    score++;
+  }
+  currentQuestion++;
+
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+  } else {
+    showScore();
+  }
+}
+
+function showScore() {
+  quizEl.style.display = "none";
+  scoreEl.style.display = "block";
+  scoreEl.textContent = `You scored ${score} out of ${quizData.length}! 🎉`;
+  playAgainBtn.style.display = "block";
+}
+
+playAgainBtn.addEventListener("click", () => {
+  currentQuestion = 0;
+  score = 0;
+  quizEl.style.display = "block";
+  scoreEl.style.display = "none";
+  playAgainBtn.style.display = "none";
+  loadQuestion();
+});
+
+// Initialize quiz
+loadQuestion();
+</script>
+
+</body>
+</html>
